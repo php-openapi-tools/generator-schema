@@ -19,7 +19,7 @@ use PhpParser\PrettyPrinter\Standard;
 require dirname(__DIR__, 2) . '/vendor/autoload.php';
 
 $exampleInput = file_get_contents(__DIR__ . '/example-input.yaml');
-if (!is_string($exampleInput)) {
+if (! is_string($exampleInput)) {
     throw new RuntimeException('Could not read example-input.yaml');
 }
 
@@ -67,16 +67,16 @@ $highlight  = ['Contract\\Basic', 'Error\\Basic', 'Schema\\Basic'];
 $generatedFileSections = [];
 
 foreach (new Schema(new BuilderFactory())->generate($package, $namespaced) as $generatedFile) {
-    if (!in_array($generatedFile->fqcn, $highlight, true)) {
+    if (! in_array($generatedFile->fqcn, $highlight, true)) {
         continue;
     }
 
     $contents = $generatedFile->contents;
-    if (!$contents instanceof Node) {
+    if (! $contents instanceof Node) {
         continue;
     }
 
-    $source = '<?php '. $printer->prettyPrint([
+    $source = '<?php ' . $printer->prettyPrint([
         new Node\Stmt\Declare_([
             new Node\Stmt\DeclareDeclare('strict_types', new Node\Scalar\LNumber(1)),
         ]),
@@ -182,9 +182,7 @@ return Article::create('../../README', 'generator-schema', [
         | [`generator`](https://github.com/php-openapi-tools/generator) | CLI and run loop that orchestrates all generators |
         TEXT,
     ]),
-    new SectionBlock('Contributing', [
-        'Please see [CONTRIBUTING](CONTRIBUTING.md) for details.',
-    ]),
+    new SectionBlock('Contributing', ['Please see [CONTRIBUTING](CONTRIBUTING.md) for details.']),
     new SectionBlock('License', [
         <<<'TEXT'
         The MIT License (MIT)
