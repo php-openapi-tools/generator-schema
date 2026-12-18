@@ -23,8 +23,8 @@
         "openapi-tools/configuration": "^0.1.0",
         "openapi-tools/gatherer": "^0.1.0",
         "openapi-tools/test-data": "^0.1.0",
-        "wyrihaximus/async-test-utilities": "^13.5.1",
-        "wyrihaximus/makefiles": "^0.13.3"
+        "wyrihaximus/async-test-utilities": "^13.5.2",
+        "wyrihaximus/makefiles": "^0.16.4"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
